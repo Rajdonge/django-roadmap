@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Django Roadmap · Edukit Powered by Kitwosd</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/kitwosd_logo.png">
+  <link rel="apple-touch-icon" href="images/kitwosd_logo.png">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef3f7;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 2rem 1.5rem;
+      color: #1e2f3c;
+    }
+
+    .wrap {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header with logo area */
+    .top-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      border-radius: 60px;
+      background: white;
+      padding: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .brand-text {
+      text-align: left;
+    }
+
+    .brand-text h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #103a4e;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #4c6f84;
+      letter-spacing: 0.4px;
+    }
+
+    .top-header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(130deg, #103a4e, #1f6e8c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .tech-strip {
+      background: rgba(255,255,240,0.7);
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1f6e8a;
+      border: 1px solid #cfdfe8;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(2px);
+    }
+
+    /* stats row */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-item {
+      background: #ffffffdd;
+      backdrop-filter: blur(4px);
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      border: 1px solid #cee0e8;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #1a5d7a;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #4c6f84;
+      letter-spacing: 1px;
+    }
+
+    /* roadmap cards */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .topic-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.3rem 1.4rem 1.6rem 1.4rem;
+      border: 1px solid #deeaf1;
+      transition: 0.2s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.02);
+    }
+
+    .topic-card:hover {
+      border-color: #cbdbe0;
+      background: #fffffff2;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #e9f0f4;
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .card-head span:first-child {
+      font-size: 1.9rem;
+    }
+
+    .card-head h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e4a62;
+      letter-spacing: -0.2px;
+    }
+
+    .label-sm {
+      background: #eef2f5;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 30px;
+      color: #2e6d8f;
+    }
+
+    .topic-list {
+      list-style: none;
+      margin: 0.8rem 0;
+    }
+
+    .topic-list li {
+      padding: 0.45rem 0;
+      display: flex;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #2a4b62;
+      border-bottom: 1px solid #eff4f8;
+    }
+
+    .topic-list li::before {
+      content: "•";
+      color: #3584a8;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .outcome-text {
+      background: #ecf4f9;
+      border-radius: 20px;
+      padding: 0.6rem 1rem;
+      margin: 0.7rem 0 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #135e7c;
+      border-left: 3px solid #4797b5;
+    }
+
+    .tech-label {
+      display: inline-block;
+      background: #e7f0f5;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      color: #206684;
+      margin-top: 0.5rem;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 2rem;
+    }
+
+    .simple-card {
+      background: white;
+      border-radius: 26px;
+      padding: 1.3rem 1.6rem;
+      border: 1px solid #e1ecf2;
+    }
+
+    .simple-card h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #164f69;
+    }
+
+    .skill-badge {
+      background: #eaf2f7;
+      display: inline-block;
+      padding: 0.25rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin: 0.2rem 0.3rem;
+      color: #1f6682;
+    }
+
+    .final-block {
+      background: #fefef7;
+      border-left: 6px solid #2787aa;
+      border-radius: 28px;
+      padding: 1.4rem 1.8rem;
+      margin: 2rem 0 1.8rem;
+      border: 1px solid #ddecf3;
+    }
+
+    .final-block h4 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #123e53;
+      margin-bottom: 0.3rem;
+    }
+
+    .tips-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .tip-item {
+      background: #ffffffdb;
+      border-radius: 28px;
+      padding: 1rem 1.4rem;
+      border: 1px solid #deeaf0;
+    }
+
+    .pill-tip {
+      background: #e3eef5;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: 0.2rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #dfeef5;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #235e79;
+      font-size: 0.85rem;
+    }
+
+    .edu-footer {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: #4c6f84;
+      border-top: 1px solid #cde0ea;
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .edu-footer img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .top-header h1 { font-size: 1.8rem; }
+      .card-head h3 { font-size: 1.1rem; }
+      .logo-img { width: 45px; height: 45px; }
+      .brand-text h2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-header">
+    <div class="logo-area">
+      <img class="logo-img" src="images/kitwosd_logo.png" alt="Kitwosd Logo">
+      <div class="brand-text">
+        <h2>Edukit</h2>
+        <p>Powered by Kitwosd IT Support Center, Gwarko, Lalitpur</p>
+      </div>
+    </div>
+    <h1>🌐 WEB DEVELOPMENT ORIENTATION</h1>
+    <div class="tech-strip">🔥 Django · DRF · JWT · Python · Bootstrap</div>
+  </div>
+
+  <!-- stats -->
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-number">2</div><div class="stat-label">MONTHS</div></div>
+    <div class="stat-item"><div class="stat-number">1.5h</div><div class="stat-label">/ DAY</div></div>
+    <div class="stat-item"><div class="stat-number">5</div><div class="stat-label">DAYS/WEEK</div></div>
+    <div class="stat-item"><div class="stat-number">60h</div><div class="stat-label">TOTAL</div></div>
+  </div>
+
+  <!-- roadmap grid -->
+  <div class="roadmap">
+    <div class="topic-card">
+      <div class="card-head"><span>🐍</span><h3>Python Fundamentals</h3></div>
+      <ul class="topic-list">
+        <li>Introduction to Python</li>
+        <li>Data Types & Variables</li>
+        <li>Control Flow (if/else, loops)</li>
+        <li>Functions & Modules</li>
+        <li>String Manipulation</li>
+      </ul>
+      <div class="outcome-text">✅ Outcome: Master the Python required for Django.</div>
+      <div class="tech-label">core Python</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-head"><span>🧠</span><h3>Advanced Python & OOP</h3></div>
+      <ul class="topic-list">
+        <li>Classes, Objects & Inheritance</li>
+        <li>Error Handling (try/except)</li>
+        <li>String Manipulation (advanced)</li>
+        <li>List comprehensions & generators</li>
+        <li>Modules & packages</li>
+      </ul>
+      <div class="outcome-text">🎯 Outcome: Build modular and scalable code.</div>
+      <div class="tech-label">OOP | Reusability</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-head"><span>🎨</span><h3>HTML & CSS + Templates</h3></div>
+      <ul class="topic-list">
+        <li>HTML Semantics & Document Structure</li>
+        <li>CSS Selectors & Box Model</li>
+        <li>Basic Styling & Responsive Layouts</li>
+        <li>Creating Django Templates</li>
+        <li>Integrating static assets</li>
+      </ul>
+      <div class="outcome-text">📄 Outcome: Build the front-end structure for your app.</div>
+      <div class="tech-label">Responsive | Django Templates</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-head"><span>⚡</span><h3>JavaScript & Bootstrap</h3></div>
+      <ul class="topic-list">
+        <li>Basic JS Syntax (ES6+)</li>
+        <li>DOM Manipulation & Events</li>
+        <li>Using CSS Frameworks (Bootstrap 5)</li>
+        <li>Components: Navbar, Cards, Modals</li>
+        <li>Bootstrap + Django integration</li>
+      </ul>
+      <div class="outcome-text">✨ Outcome: Add interactivity and professional styling.</div>
+      <div class="tech-label">Bootstrap 5 | JS</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-head"><span>⚙️</span><h3>Django – PART 1</h3><span class="label-sm">FUNDAMENTALS</span></div>
+      <ul class="topic-list">
+        <li>Introduction to Django</li>
+        <li>Installation & Virtual Environment</li>
+        <li>Django MTV Architecture</li>
+        <li>Project vs. App Structure</li>
+        <li>URL dispatcher & basic views</li>
+      </ul>
+      <div class="outcome-text">🚀 Outcome: Set up your first Django project and app.</div>
+      <div class="tech-label">MTV pattern</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-head"><span>🗄️</span><h3>Django – PART 2</h3><span class="label-sm">MODELS & DB</span></div>
+      <ul class="topic-list">
+        <li>Django ORM (Object-Relational Mapping)</li>
+        <li>Creating Models & Fields</li>
+        <li>Database Migrations (SQLite / PostgreSQL)</li>
+        <li>Django Admin interface</li>
+        <li>QuerySet basics</li>
+      </ul>
+      <div class="outcome-text">📊 Outcome: Define data structures and interact with databases.</div>
+      <div class="tech-label">ORM | Migrations</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-head"><span>🔗</span><h3>Django – PART 3</h3><span class="label-sm">VIEWS & URLS</span></div>
+      <ul class="topic-list">
+        <li>Function-Based Views (FBVs) & Class-Based Views (CBVs)</li>
+        <li>URL Routing & patterns</li>
+        <li>Customizing Templates with DTL</li>
+        <li>Displaying Dynamic Content</li>
+        <li>Template inheritance & context</li>
+      </ul>
+      <div class="outcome-text">🌐 Outcome: Connect data to templates and map URLs.</div>
+      <div class="tech-label">DTL | CBVs</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="card-head"><span>🔐</span><h3>Django – PART 4</h3><span class="label-sm">ADVANCED</span></div>
+      <ul class="topic-list">
+        <li>User Authentication (login/logout/signup)</li>
+        <li>Forms & Validation (ModelForms)</li>
+        <li>Static Files & Media handling</li>
+        <li>REST API Basics (conceptual)</li>
+        <li>Introduction to DRF + JWT (backend only)</li>
+      </ul>
+      <div class="outcome-text">🛡️ Outcome: Implement user authentication and secure your application.</div>
+      <div class="tech-label">Auth | DRF ready</div>
+    </div>
+  </div>
+
+  <!-- two columns: what you build + skills -->
+  <div class="two-cols">
+    <div class="simple-card">
+      <h4>🏗️ What you'll build</h4>
+      <ul class="topic-list" style="margin-top: 0;">
+        <li>Blog with user system (full CRUD)</li>
+        <li>Portfolio showcase + dynamic projects</li>
+        <li>Task Manager API (DRF + JWT)</li>
+        <li>E‑commerce cart concept (stretch)</li>
+      </ul>
+      <div class="outcome-text" style="margin-top: 1rem;">🎯 Create complex, real‑world web applications.</div>
+    </div>
+
+    <div class="simple-card">
+      <h4>🎓 Skills you'll gain</h4>
+      <div>
+        <span class="skill-badge">🐍 Expert Python</span>
+        <span class="skill-badge">Advanced Django</span>
+        <span class="skill-badge">Django ORM</span>
+        <span class="skill-badge">SQL (Intermediate)</span>
+        <span class="skill-badge">HTML/CSS Advanced</span>
+        <span class="skill-badge">JavaScript Basics</span>
+        <span class="skill-badge">Bootstrap 5</span>
+        <span class="skill-badge">REST APIs</span>
+        <span class="skill-badge">Full‑Stack Deployment</span>
+        <span class="skill-badge">JWT Auth</span>
+      </div>
+      <div class="outcome-text" style="margin-top: 1rem;">✅ Build modular, scalable, production‑ready apps.</div>
+    </div>
+  </div>
+
+  <!-- final project -->
+  <div class="final-block">
+    <h4>🚀 FINAL PROJECT (WEEK 8)</h4>
+    <p style="font-weight: 500; margin-bottom: 1rem; font-size: 0.95rem;">DEVELOP A COMPLETE, SECURE, AND SCALABLE WEB APPLICATION using Django</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;">
+      <span class="skill-badge" style="background:#e5f0f5;">Social Media Clone</span>
+      <span class="skill-badge" style="background:#e5f0f5;">Task Management System</span>
+      <span class="skill-badge" style="background:#e5f0f5;">LMS Platform</span>
+      <span class="skill-badge" style="background:#e5f0f5;">Blog API + Frontend</span>
+    </div>
+    <div class="outcome-text" style="background: #e4f1f7;">✨ Outcome: Deploy on PythonAnywhere, showcase portfolio-ready project</div>
+  </div>
+
+  <!-- tips and summary -->
+  <div class="tips-row">
+    <div class="tip-item">
+      <h4 style="font-size: 1.2rem; margin-bottom: 0.6rem;">📌 TIPS FOR SUCCESS</h4>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <span class="pill-tip">📅 Attend Regularly</span>
+        <span class="pill-tip">✍️ Practice Daily</span>
+        <span class="pill-tip">🏗️ Build Projects</span>
+        <span class="pill-tip">❓ Ask Queries</span>
+        <span class="pill-tip">⚡ Stay Consistent</span>
+      </div>
+      <div style="margin-top: 1rem; background:#eef3f8; border-radius: 30px; padding: 0.5rem; text-align: center; font-weight: 600;">
+        ⭐ Learn → Practice → Build → Deploy → Grow
+      </div>
+    </div>
+
+    <div class="tip-item">
+      <h4 style="font-size: 1.2rem; margin-bottom: 0.6rem;">📅 Django + DRF Roadmap</h4>
+      <ul class="topic-list" style="margin: 0;">
+        <li>Week 1-2: HTML, CSS, JS, Bootstrap (portfolio)</li>
+        <li>Week 3-5: Python, Django fundamentals, Blog app (SQLite)</li>
+        <li>Week 6-7: DRF, JWT, Task Manager API (backend only)</li>
+        <li>Week 8: Deployment on PythonAnywhere + final project</li>
+      </ul>
+      <div class="tech-label" style="margin-top: 0.8rem;">🔁 60 hours - Full stack mastery</div>
+    </div>
+  </div>
+
+  <!-- outcome modules row -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.5rem;">
+    <div style="flex:1; background: #fafeff; border-radius: 28px; padding: 0.7rem 1rem; text-align: center; border: 1px solid #cee0ea;">
+      <span style="font-weight: 800;">🎯 OUTCOME MODULE:</span> Build modular and scalable code
+    </div>
+    <div style="flex:1; background: #fafeff; border-radius: 28px; padding: 0.7rem 1rem; text-align: center; border: 1px solid #cee0ea;">
+      <span style="font-weight: 800;">🎨 FRONT-END READY:</span> Professional Bootstrap + JS interaction
+    </div>
+  </div>
+
+  <!-- footer with branding and address -->
+  <div class="footer-note">
+    🌟 LEARN - PRACTICE - BUILD - DEPLOY - GROW<br/>
+    <span style="font-size: 0.7rem; opacity: 0.7;">Django Roadmap · Full-Stack Web Dev Orientation · 2 months intensive</span>
+  </div>
+  
+  <div class="edu-footer">
+    <img src="images/kitwosd_logo.png" alt="Kitwosd" style="width:28px; height:28px;">
+    <span>Edukit — Powered by Kitwosd IT Support Center, Gwarko, Lalitpur</span>
+    <span style="font-size: 0.7rem;">| MAKING THINGS POSSIBLE</span>
+  </div>
+</div>
+</body>
+</html>
